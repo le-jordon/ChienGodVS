@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="ChienGod.vcxproj" Id="5ef471d0-ab02-40cb-937d-ab20234d56bb" />
+</Solution>
