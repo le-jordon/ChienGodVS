@@ -38,3 +38,7 @@ msbuild .\ChienGod.slnx /p:Configuration=Release /p:Platform=x64
 - The entry point is `main`, which forwards arguments to `go()`.
 - The default command is `cmd /c whoami`.
 - Command and pipe parsing is handled in `ChienGod.cpp`.
+
+## TODO
+- arg to provid `-clsid`
+- add stack layer spoofing 
