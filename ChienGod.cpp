@@ -319,7 +319,7 @@ static void parse_args_text(char* text, int text_len, char** out_cmd, int* out_c
 		 (p[4] == ' ' || p[4] == '\t')) {
 		 char* q = p + 5;
 		 int m = (pipe_off >= 0) ? (pipe_off - 5) : (l - 5);
-		 while (m > 0 && (*q == ' ' || *q == '\t')) { q++; m--; }
+		//  while (m > 0 && (*q == ' ' || *q == '\t')) { q++; m--; }
 		 while (m > 0 && (q[m - 1] == '\0' || q[m - 1] == ' ' || q[m - 1] == '\t' || q[m - 1] == '\r' || q[m - 1] == '\n')) m--;
 		 if (m > 0) {
 			 if (out_cmd) *out_cmd = q;
@@ -1560,9 +1560,7 @@ void go(char* args, int length)
 		 pipe_name = NULL;
 		 pipe_len = 0;
 	 }
-	 /* Cobalt Strike teamserver (Java) sends the literal string "null" via bof_pack
-		when inline-execute is called with no arguments (null.toString() artifact).
-		Treat it the same as no argument. */
+	
 	 if (cmd_str && cmd_len > 0 &&
 		 cmd_str[0]=='n' && cmd_str[1]=='u' && cmd_str[2]=='l' && cmd_str[3]=='l' &&
 		 (cmd_len == 4 || (cmd_len == 5 && cmd_str[4] == '\0'))) {
@@ -1802,7 +1800,7 @@ void go(char* args, int length)
  
 	 if (system_token) {
 		 LOGK( "[*] Got SYSTEM token\n");
-		 LOGK( "[*] Running: \"%s\"\n", cmd_str);
+		 LOGK( "[*] Running: \"%.*s\"\n", cmd_len, cmd_str);
 		 create_process_read_out(system_token, cmd_str, cmd_len);
 		 CloseHandle(system_token);
 		 system_token = NULL;

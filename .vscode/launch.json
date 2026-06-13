@@ -11,7 +11,19 @@
       "cwd": "${workspaceFolder}",
       "environment": [],
       "console": "integratedTerminal",
-      "preLaunchTask": "Build ChienGod"
+      "preLaunchTask": "Build ChienGod (Debug)",
+    },
+    {
+      "name": "Launch ChienGod (Debug x64) - pipe ",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}\\x64\\Debug\\ChienGod.exe",
+      "args": ["-cmd","cmd /c whoami","-pipe","Pipetest"],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "console": "integratedTerminal",
+      "preLaunchTask": "Build ChienGod (Debug)"
     }
   ]
   

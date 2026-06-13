@@ -2,12 +2,31 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Build ChienGod",
+      "label": "Build ChienGod Release",
       "type": "shell",
       "command": "msbuild",
       "args": [
         "${workspaceFolder}\\ChienGod.slnx",
         "/p:Configuration=Release",
+        "/p:Platform=x64"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$msCompile"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Build ChienGod (Debug)",
+      "type": "shell",
+      "command": "msbuild",
+      "args": [
+        "${workspaceFolder}\\ChienGod.slnx",
+        "/p:Configuration=Debug",
         "/p:Platform=x64"
       ],
       "group": {
